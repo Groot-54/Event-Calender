@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Event Calendar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Event Calendar</h1>
+        
+        <div class="add-event-section">
+            <h2>Add An Event</h2>
+            <form id="eventForm">
+                <div class="form-group">
+                    <label for="eventTitle">Event Title:</label>
+                    <input type="text" id="eventTitle" placeholder="Enter a valid event title">
+                    <div class="error" id="titleError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="eventDate">Date:</label>
+                    <input type="date" id="eventDate">
+                    <div class="error" id="dateError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="eventTime">Time:</label>
+                    <input type="time" id="eventTime">
+                    <div class="error" id="timeError"></div>
+                </div>
+                
+                <button type="submit">Add Event</button>
+            </form>
+        </div>
+        
+        <div class="filter-section">
+            <h2>View Events</h2>
+            <div class="filter-controls">
+                <label for="filterDate">Show events for date:</label>
+                <input type="date" id="filterDate">
+                <button onclick="filterEventsByDate()">Show Events</button>
+                <button onclick="showAllEvents()">Show All Events</button>
+            </div>
+        </div>
+
+        <div class="events-section">
+            <h2>My Events</h2>
+            <div id="eventsContainer">
+                <p class="no-events">No events scheduled yet! Add one above.</p>
+            </div>
+        </div>
+
+        <div class="today-section">
+            <h2>Today's Events</h2>
+            <div id="todayEvents">
+                <p class="no-events">No events for today.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
